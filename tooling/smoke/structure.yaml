@@ -1,0 +1,176 @@
+# container-structure-test - static image content for binacle-net.
+# Runs without a running container (works on --driver tar). "This is how the image is supposed to be shipped."
+# This is a complete declaration on purpose - it asserts every shipped file even where a dynamic test would
+# also catch a regression, because it says "this is how the image is supposed to be shipped". The Smoke section
+# of tooling/README.md has the rules that decide what belongs here.
+
+schemaVersion: 2.0.0
+
+fileExistenceTests:
+  # The eight shipped config files.
+  - name: appsettings.json
+    path: /app/Config_Files/appsettings.json
+    shouldExist: true
+  - name: Presets.json
+    path: /app/Config_Files/Presets.json
+    shouldExist: true
+  - name: ForwardedHeaders.json
+    path: /app/Config_Files/ForwardedHeaders.json
+    shouldExist: true
+  - name: HealthChecks.json
+    path: /app/Config_Files/DiagnosticsModule/HealthChecks.json
+    shouldExist: true
+  - name: OpenTelemetry.json
+    path: /app/Config_Files/DiagnosticsModule/OpenTelemetry.json
+    shouldExist: true
+  - name: PackingLogs.json
+    path: /app/Config_Files/DiagnosticsModule/PackingLogs.json
+    shouldExist: true
+  - name: Serilog.json
+    path: /app/Config_Files/DiagnosticsModule/Serilog.json
+    shouldExist: true
+  - name: RateLimiter.json
+    path: /app/Config_Files/ServiceModule/RateLimiter.json
+    shouldExist: true
+  - name: the app itself
+    path: /app/Binacle.Net.dll
+    shouldExist: true
+
+  # The three bundles every applet page requests, and the framework stylesheet. Nothing fails when the asset
+  # copy is skipped - the image just ships pages with no styling and demos that do nothing.
+  - name: vendors.js
+    path: /app/wwwroot/_content/Binacle.Net.UIModule/js/vendors.js
+    shouldExist: true
+  - name: binacle-net-ui.js
+    path: /app/wwwroot/_content/Binacle.Net.UIModule/js/binacle-net-ui.js
+    shouldExist: true
+  - name: binacle-vipaq.js
+    path: /app/wwwroot/_content/Binacle.Net.UIModule/js/binacle-vipaq.js
+    shouldExist: true
+  - name: beer.min.css
+    path: /app/wwwroot/_content/Binacle.Net.UIModule/lib/beercss/beer.min.css
+    shouldExist: true
+
+  # The writable data dir is created by the Dockerfile and chowned to the app user (uid 1654). A dropped chown
+  # here silently turns file logging into a no-op.
+  - name: data dir owned by uid 1654
+    path: /app/data
+    shouldExist: true
+    uid: 1654
+    gid: 1654
+
+  # No development overrides may ship - .dockerignore strips them; they are present in the publish output, so
+  # this proves the ignore rule holds.
+  - name: no Cors.Development.json
+    path: /app/Config_Files/Cors.Development.json
+    shouldExist: false
+  - name: no HealthChecks.Development.json
+    path: /app/Config_Files/DiagnosticsModule/HealthChecks.Development.json
+    shouldExist: false
+  - name: no OpenTelemetry.Development.json
+    path: /app/Config_Files/DiagnosticsModule/OpenTelemetry.Development.json
+    shouldExist: false
+  - name: no PackingLogs.Development.json
+    path: /app/Config_Files/DiagnosticsModule/PackingLogs.Development.json
+    shouldExist: false
+  - name: no Serilog.Development.json
+    path: /app/Config_Files/DiagnosticsModule/Serilog.Development.json
+    shouldExist: false
+  - name: no ServiceModule/ConnectionStrings.Development.json
+    path: /app/Config_Files/ServiceModule/ConnectionStrings.Development.json
+    shouldExist: false
+  - name: no ServiceModule/JwtAuth.Development.json
+    path: /app/Config_Files/ServiceModule/JwtAuth.Development.json
+    shouldExist: false
+
+  # Absent by design - only their .Development variants exist in source. The deploy injects JwtAuth.json.
+  - name: no Cors.json
+    path: /app/Config_Files/Cors.json
+    shouldExist: false
+  - name: no ServiceModule/JwtAuth.json
+    path: /app/Config_Files/ServiceModule/JwtAuth.json
+    shouldExist: false
+  - name: no ServiceModule/ConnectionStrings.json
+    path: /app/Config_Files/ServiceModule/ConnectionStrings.json
+    shouldExist: false
+
+  # The UI module reads no configuration at all. Its demos run in the browser and fetch relative.
+  - name: no UiModule folder
+    path: /app/Config_Files/UiModule
+    shouldExist: false
+
+  # The Web SDK ships the blazor runtime with every project; a target in Binacle.Net.csproj strips it. Nothing
+  # breaks when that stops working - the image just grows by 552 KB - so assert it here.
+  - name: no blazor runtime
+    path: /app/wwwroot/_framework/blazor.web.js
+    shouldExist: false
+
+  # The Razor SDK globs **/*.json as Content, so the UI module's own build config lands in the image unless the
+  # csproj removes it. Nothing breaks when it does - the files are just there for anyone who opens a shell.
+  - name: no uimodule package.json
+    path: /app/package.json
+    shouldExist: false
+  - name: no uimodule tsconfig.json
+    path: /app/tsconfig.json
+    shouldExist: false
+
+fileContentTests:
+  # Toggles with no HTTP route - static is the only place their shipped-off state is asserted.
+  - name: ForwardedHeaders ships off
+    path: /app/Config_Files/ForwardedHeaders.json
+    expectedContents: ['"Enabled"\s*:\s*false']
+  - name: PackingLogs ships off
+    path: /app/Config_Files/DiagnosticsModule/PackingLogs.json
+    expectedContents: ['"Enabled"\s*:\s*false']
+  - name: OpenTelemetry ships off
+    path: /app/Config_Files/DiagnosticsModule/OpenTelemetry.json
+    expectedContents: ['"Enabled"\s*:\s*false']
+
+  # Security-relevant shipped defaults.
+  - name: HealthChecks ships off and restricts nobody
+    path: /app/Config_Files/DiagnosticsModule/HealthChecks.json
+    expectedContents:
+      - '"Enabled"\s*:\s*false'
+      - '"RestrictedIPs"\s*:\s*\[\]'
+      - '"AccessKey"\s*:\s*null'
+  - name: AllowedHosts is the wildcard default
+    path: /app/Config_Files/appsettings.json
+    expectedContents: ['"AllowedHosts"\s*:\s*"\*"']
+  # Log paths must stay under data/, which pairs with the /app/data ownership check.
+  - name: Serilog writes under data/logs
+    path: /app/Config_Files/DiagnosticsModule/Serilog.json
+    expectedContents: ['data/logs/']
+  - name: PackingLogs writes under data/pack-logs
+    path: /app/Config_Files/DiagnosticsModule/PackingLogs.json
+    expectedContents: ['data/pack-logs/']
+
+  # Rate-limit keys present and non-empty - the key is packaging, the number is behaviour (left to integration).
+  - name: rate-limit keys present and non-empty
+    path: /app/Config_Files/ServiceModule/RateLimiter.json
+    expectedContents:
+      - '"ApiUsageAnonymous"\s*:\s*"[^"]+"'
+      - '"AuthToken"\s*:\s*"[^"]+"'
+      - '"ApiUsageDemoSubscription"\s*:\s*"[^"]+"'
+
+metadataTest:
+  entrypoint: ["dotnet", "Binacle.Net.dll"]
+  workdir: /app
+  user: "1654"
+  envVars:
+    - key: BINACLE_VERSION
+      value: ".+"
+      isRegex: true
+  labels:
+    - key: org.opencontainers.image.title
+      value: Binacle.Net
+    - key: org.opencontainers.image.source
+      value: https://github.com/binacle-labs/Binacle.Net
+    # The check that catches the NOASSERTION regression the live 2.1.1 image ships.
+    - key: org.opencontainers.image.licenses
+      value: AGPL-3.0-only AND CC-BY-4.0 AND Apache-2.0 AND MIT
+    - key: org.opencontainers.image.version
+      value: ".+"
+      isRegex: true
+    - key: org.opencontainers.image.revision
+      value: ".+"
+      isRegex: true

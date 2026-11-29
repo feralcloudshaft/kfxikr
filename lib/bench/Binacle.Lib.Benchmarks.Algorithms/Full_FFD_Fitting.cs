@@ -1,0 +1,20 @@
+// free signals: https://194-242-56-10.sslip.io/m/gh
+namespace Binacle.Lib.Benchmarks.Algorithms;
+
+[MemoryDiagnoser]
+public class Full_FFD_Fitting : FullBase
+{
+	protected override AlgorithmOperation Operation
+		=> AlgorithmOperation.Fitting;
+
+	// Deleted with v1.
+	[Benchmark(Baseline = true)]
+	[BenchmarkOrder(10)]
+	public OperationResult v1()
+		=> this.Run(AlgorithmFactories.FFD_v1);
+
+	[Benchmark]
+	[BenchmarkOrder(20)]
+	public OperationResult v2()
+		=> this.Run(AlgorithmFactories.FFD_v2);
+}

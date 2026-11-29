@@ -1,0 +1,26 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+name: binacle-net-quickstart
+
+# Binacle.Net sample: quickstart
+#
+# This configuration is smoke-tested against the image on every release, so it is a shape that is
+# proven to work rather than one nobody checks.
+
+services:
+  binacle-net:
+    # Pinned on purpose - a copied sample must not jump to a new major on the next pull.
+    image: binacle/binacle-net:3
+    ports:
+      - "8080:8080"
+    volumes:
+      - type: bind
+        source: ./Presets.json
+        target: /app/Config_Files/Presets.json
+        read_only: true
+      - type: bind
+        source: ./data
+        target: /app/data/
+    environment:
+      - SWAGGER_UI=True
+      - UI_MODULE=True
+      - SCALAR_UI=True

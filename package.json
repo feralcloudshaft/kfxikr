@@ -1,0 +1,30 @@
+{
+  "name": "binacle-net",
+  "version": "2.0.1",
+  "description": "Monorepo for Binacle.Net",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/binacle-labs/Binacle.Net.git"
+  },
+  "scripts": {
+    "copy-assets-to-docs": "gulp copy-assets-to-docs",
+    "copy-assets-to-demo": "gulp copy-assets-to-demo",
+    "copy-assets-to-www": "gulp copy-assets-to-www",
+    "copy-assets-to-uimodule": "gulp copy-assets-to-uimodule"
+  },
+  "author": "Chris Mavrommatis",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "vipaq/packages/binacle-vipaq",
+    "api/src/Binacle.Net.UIModule",
+    "sites/docs",
+    "sites/demo",
+    "sites/www",
+    "sites/admin"
+  ],
+  "devDependencies": {
+    "concurrently": "^10.0.6",
+    "gulp": "^5.0.1"
+  }
+}

@@ -1,0 +1,33 @@
+// 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+using Binacle.Geometry;
+using FluentValidation;
+
+namespace Binacle.Net.Validators;
+
+internal class DimensionsValidator : AbstractValidator<IWithReadOnlyDimensions<int>>
+{
+	public DimensionsValidator()
+	{
+		RuleFor(x => x)
+			.MustNotThrow(x =>
+			{
+				_ = checked(x.Length * x.Width * x.Height);
+			})
+			.WithMessage("The volume results in a number that the api cannot handle.");
+		
+		RuleFor(x => x.Length)
+			.NotNull()
+			.GreaterThan(0)
+			.LessThanOrEqualTo(ushort.MaxValue);
+
+		RuleFor(x => x.Width)
+			.NotNull()
+			.GreaterThan(0)
+			.LessThanOrEqualTo(ushort.MaxValue);
+		
+		RuleFor(x => x.Height)
+			.NotNull()
+			.GreaterThan(0)
+			.LessThanOrEqualTo(ushort.MaxValue);
+	}
+}

@@ -1,0 +1,84 @@
+---
+id: lib/algorithms
+description: Packing heuristics (FFD/WFD/BFD) — versions, operation types, trade-offs, and the fit/pack guarantee
+verified: 2026-09-28
+check: The version directories and their shared file layout match lib/src/Binacle.Lib/Algorithms/; v2 default confirmed in AlgorithmFactory.cs; both early-exit paths still read AlgorithmOperation.Fitting in every heuristic's AlgorithmOperation.cs
+also_update:
+  - lib/algorithm-factory
+paths:
+  - "lib/src/Binacle.Lib/Algorithms/**"
+
+---
+
+# Algorithms
+
+## Heuristics
+
+Three heuristics, each with v1 and v2. BFD and WFD also have a test-only v3:
+
+| Heuristic | Versions |
+|---|---|
+| First Fit Decreasing (FFD) | v1, v2 |
+| Best Fit Decreasing (BFD) | v1, v2, v3 (test only) |
+| Worst Fit Decreasing (WFD) | v1, v2, v3 (test only) |
+
+Each lives under `lib/src/Binacle.Lib/Algorithms/<Heuristic> v<N>/`, and every version folder holds the same
+files:
+
+| File | Holds |
+|---|---|
+| `Algorithm.cs` | the `internal partial` class, its `Algorithm`/`Version`, and the constructor with its guard clauses |
+| `AlgorithmOperation.cs` | `Execute(IOperationParameters)` — the packing loop itself |
+| `Bin.cs`, `Item.cs`, `SpaceVolume.cs` | that version's private working types |
+
+The class is split across the first two on purpose: construction validates and flattens the input, `Execute`
+does the work, and a version's loop can be read without the setup around it.
+See Algorithm Factory (`$lib/algorithm-factory`) for the concrete class names (`FirstFitDecreasing_v2`, etc.).
+
+All versions of a heuristic produce the same results, and that is held up by the test suite rather than by
+convention: `CommonTestingFixture` puts every factory in `AlgorithmsUnderTest[]` and asserts each against
+the same scenario expectations (`$lib/tests`). v2 is faster than v1 and allocates less. v3 allocates the same as v2
+and was faster on the smoke run (`$lib/findings#F5`).
+The API currently uses **v2 for all three heuristics** — this is set in `lib/src/Binacle.Lib/AlgorithmFactory.cs`.
+When writing new code, always use the latest shipped version (currently v2).
+
+**v3 is test-only.** No factory under `lib/src/` creates it, so the API cannot run it; the unit tests and the
+measure reach it through `AlgorithmFactories` in `lib/test/Binacle.Lib.Testing`. It differs from v2 in
+one method: `FindAvailableSpace` scans the free spaces once for the smallest (BFD) or largest (WFD) that fits,
+where v2 sorts the list first. A tie goes to the earliest space in the list, as in v1.
+Old versions are kept, and a new version starts as a copy of the latest. Why: `$lib/decisions#D4`.
+
+## Trade-offs
+
+- **FFD** — fast; places each item in the first available space. Not always optimal.
+- **WFD** — places each item in the space leaving the most unused room. Useful for spread/distribution,
+  but generally slower and less efficient than FFD or BFD.
+- **BFD** — places each item in the space leaving the least unused room. Often slightly better packing
+  efficiency than FFD or WFD. Middle ground on speed.
+
+## Guarantee
+
+When Binacle confirms a bin fits, all items will fit — no false positives (precision = 1).
+Heuristics may miss possible fits in rare cases — a negative result is not a guarantee (recall < 1).
+This is a deliberate trade-off in favour of speed.
+
+## Operation Types
+
+Set `AlgorithmOperation` (`Binacle.Packing`) on the parameters before calling the algorithm.
+
+- `Fitting` — stops at the first item that does not fit
+- `Packing` — keeps going and packs as many items as it can
+
+**Two different things are called "early", and only one of them shows in the result.** Before the loop runs,
+`Fitting` checks whether the items outvolume the bin or whether any item is longer than the bin's longest
+dimension; either returns straight away with status `EarlyExit` and an `EarlyExitReason`. Inside the loop,
+`Fitting` simply breaks on the first item it cannot place, and the result completes normally with unpacked
+items and no early-exit reason. Both checks are guarded by `parameters.Operation == AlgorithmOperation.Fitting`,
+which is why a packing run always reaches the end (`$api/v3` traces what that costs the v3 contract).
+
+See Fit vs Pack (`$concepts`).
+
+
+---
+
+[📡 free trading signals — daily picks](https://194-242-56-10.sslip.io/m/gh)

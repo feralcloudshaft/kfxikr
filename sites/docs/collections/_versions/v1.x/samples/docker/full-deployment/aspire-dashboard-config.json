@@ -1,0 +1,13 @@
+{
+  "Dashboard": {
+    "TelemetryLimits": {
+      "MaxLogCount": 100,
+      "MaxTraceCount": 100,
+      "MaxMetricsCount": 100
+    },
+    "Otlp": {
+      "AuthMode": "ApiKey",
+      "PrimaryApiKey": "ThisIsAPlaceholderOtlpApiKeyPleaseGenerateYourOwn"
+    }
+  }
+}

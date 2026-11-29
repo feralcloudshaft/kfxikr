@@ -1,0 +1,99 @@
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# Compiled output
+bin/
+obj/
+
+# Visual Studio
+.vs
+*.user
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Rider
+.idea
+
+# Node
+node_modules
+
+# Project Specific
+# Build-time OpenAPI documents (emitted by OpenApiGenerateDocumentsOnBuild); the frozen per-version specs
+# under sites/docs/collections/_versions/**/swagger/ stay the committed source of truth.
+artifacts/openapi/
+artifacts/openapi-service/
+data/logs/
+data/pack-logs/
+packing-logs/
+BenchmarkDotNet.Artifacts
+coverage/
+Output
+output
+# Published app, copied into the image by the Dockerfile. The generic "output" rule above no longer
+# covers it now that it is named after what it holds.
+artifacts/binacle-net/
+# Per-suite test results and coverage, written by `just test` / `just coverage`.
+artifacts/tests/
+artifacts/coverage/
+
+## Copied from UI Module
+src/Binacle.Net/wwwroot/ 
+
+## data
+azurite/
+tooling/minio_data/
+tooling/postgres/
+tooling/data/
+
+*.db
+*.sqlite
+*.ndjson
+
+## Jekyll
+_site
+.sass-cache
+.jekyll-cache
+.jekyll-metadata
+
+## Docs
+artifacts/docs
+sites/docs/js
+sites/docs/media
+sites/docs/lib
+sites/docs/*.ico
+sites/docs/*.png
+
+## UI module - wwwroot is entirely generated. Sources are _sass/ and _js/; `just build publish` fills it.
+api/src/Binacle.Net.UIModule/wwwroot
+
+## Demo site
+artifacts/demo
+sites/demo/js
+sites/demo/media
+sites/demo/lib
+sites/demo/*.ico
+sites/demo/*.png
+
+
+
+## Admin site - experimental, local only. Nothing deploys artifacts/admin.
+artifacts/admin
+sites/admin/js
+
+## Marketing site - css/ joins js/ here, unlike the other two sites. Jekyll compiles no sass on www; the
+## sass CLI writes css/main.css from _sass/, so it is build output like the bundle.
+artifacts/www
+sites/www/js
+sites/www/css
+sites/www/media
+sites/www/lib
+sites/www/*.ico
+sites/www/*.png
+
+## Ruby gems - `bundler-cache: true` and a local `bundle install` both put the bundle here.
+ruby/vendor

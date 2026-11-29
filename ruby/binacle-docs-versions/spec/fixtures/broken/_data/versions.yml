@@ -1,0 +1,7 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+current: v1.x
+list:
+  - id: v1.x
+    url_segment: 1.0.3
+    label: v1.0.3
+    version_tag: "1.0.3"

@@ -1,0 +1,36 @@
+// 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+using System.Reflection;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace Binacle.ViPaq.UnitTests.Providers;
+
+// Reads the shared cross-language vectors in vipaq/test-vectors/, embedded into this assembly, so these tests
+// grade against the exact same files the TypeScript suite reads. Callers pass the on-disk path
+// ("protocol/little-endian/uint8.json"), the same string the TS readVectors takes. Edit a case in the JSON.
+internal static class VectorReader
+{
+	private static readonly Assembly Assembly = Assembly.GetExecutingAssembly();
+
+	private static readonly JsonSerializerOptions Options = new()
+	{
+		// JSON keys and POCO properties are both PascalCase, so no case-insensitive matching is needed.
+		PropertyNameCaseInsensitive = false,
+		ReadCommentHandling = JsonCommentHandling.Skip,
+		Converters = { new JsonStringEnumConverter() }, // BitSize etc. arrive as enum names ("Eight").
+	};
+
+	// The files are embedded under a flattened "Data.<dotted>" logical name, so '/' maps to '.' here.
+	public static T[] Read<T>(string fileName)
+	{
+		var resourceName = "Data." + fileName.Replace('/', '.');
+
+		using var stream = Assembly.GetManifestResourceStream(resourceName)
+			?? throw new FileNotFoundException(
+				$"Embedded vector '{resourceName}' not found. Available: " +
+				string.Join(", ", Assembly.GetManifestResourceNames()));
+
+		return JsonSerializer.Deserialize<T[]>(stream, Options)
+			?? throw new InvalidOperationException($"Vector '{fileName}' deserialized to null.");
+	}
+}

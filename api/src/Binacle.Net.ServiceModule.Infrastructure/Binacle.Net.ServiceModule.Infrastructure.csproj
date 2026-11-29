@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="Binacle.Net.ServiceModule.IntegrationTests" />
+		<InternalsVisibleTo Include="Binacle.Net.ServiceModule.UnitTests" />
+	</ItemGroup>
+
+	<ItemGroup>
+ 	  <PackageReference Include="Azure.Data.Tables" />
+	  <PackageReference Include="Dapper" />
+	  <PackageReference Include="Microsoft.Data.Sqlite" />
+	  <!-- Not used directly - named to get a SQLite build without a known advisory.
+	       Explained in Directory.Packages.props. -->
+	  <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" />
+	  <PackageReference Include="Microsoft.Extensions.Azure" />
+	  <PackageReference Include="Npgsql" />
+	  <PackageReference Include="OpenTelemetry.Api.ProviderBuilderExtensions" />
+	</ItemGroup>
+	
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <ProjectReference Include="..\Binacle.Net.Kernel\Binacle.Net.Kernel.csproj" />
+	  <ProjectReference Include="..\Binacle.Net.ServiceModule.Domain\Binacle.Net.ServiceModule.Domain.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<Using Include="Binacle.FluxResults" />
+	</ItemGroup>
+</Project>

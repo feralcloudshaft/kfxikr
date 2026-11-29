@@ -1,0 +1,33 @@
+{
+	"OpenTelemetry" : {
+		"ServiceNamespace": "binacle",
+		"ServiceInstanceId": null,
+		"AdditionalAttributes": {
+			
+		},
+		"Otlp": {
+			"Enabled" : false,
+			"Endpoint" : null,
+			"Protocol" : "grpc",
+			"Metrics" : true,
+			"Tracing" : true,
+			"Logging" : true
+		},
+		"AzureMonitor": {
+			"Enabled" : false,
+			"ConnectionString" : null,
+			"EnableLiveMetrics" : false,
+			"SamplingRatio" : 1.0
+		},
+		"Metrics": {
+			"AdditionalMeters": [
+
+			]
+		},
+		"Tracing": {
+			"AdditionalSources": [
+				
+			]
+		}
+	}
+}

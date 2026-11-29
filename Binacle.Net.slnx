@@ -1,0 +1,160 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x86" />
+    <ProjectType Name="Ruby" Extension="rbproj" BasedOn="C#" />
+  </Configurations>
+  <Folder Name="/artifacts/">
+    <File Path="artifacts/README.md" />
+  </Folder>
+  <Folder Name="/api/">
+    <Project Path="api/requests/requests.proj" Type="Shared">
+      <Platform Project="AnyCPU" />
+    </Project>
+  </Folder>
+  <Folder Name="/samples/">
+    <File Path="samples/README.md" />
+  </Folder>
+  <Folder Name="/samples/docker/">
+    <File Path="samples/docker/README.md" />
+    <Project Path="samples/docker/full/full.dcproj">
+      <Platform Project="AnyCPU" />
+      <Build />
+    </Project>
+    <Project Path="samples/docker/minimal/minimal.dcproj">
+      <Platform Project="AnyCPU" />
+      <Build />
+    </Project>
+    <Project Path="samples/docker/prod/prod.dcproj">
+      <Platform Project="AnyCPU" />
+      <Build />
+    </Project>
+    <Project Path="samples/docker/quickstart/quickstart.dcproj">
+      <Platform Project="AnyCPU" />
+      <Build />
+    </Project>
+    <Project Path="samples/docker/service/service.dcproj">
+      <Platform Project="AnyCPU" />
+      <Build />
+    </Project>
+  </Folder>
+  <Folder Name="/samples/kubernetes/">
+    <File Path="samples/kubernetes/README.md" />
+    <Project Path="samples/kubernetes/minimal/minimal.proj" Type="Shared">
+      <Platform Project="AnyCPU" />
+    </Project>
+  </Folder>
+  <Folder Name="/lib/src/">
+    <Project Path="lib/src/Binacle.Lib/Binacle.Lib.csproj" />
+  </Folder>
+  <Folder Name="/lib/data/">
+    <Project Path="lib/data/Binacle.Lib.Data/Binacle.Lib.Data.csproj" />
+  </Folder>
+  <Folder Name="/lib/measure/">
+    <Project Path="lib/measure/Binacle.Lib.PackingEfficiency/Binacle.Lib.PackingEfficiency.csproj" />
+  </Folder>
+  <Folder Name="/lib/bench/">
+    <Project Path="lib/bench/Binacle.Lib.Benchmarks.Algorithms/Binacle.Lib.Benchmarks.Algorithms.csproj" />
+    <Project Path="lib/bench/Binacle.Lib.Benchmarks.ParallelAlgorithms/Binacle.Lib.Benchmarks.ParallelAlgorithms.csproj" />
+    <Project Path="lib/bench/Binacle.Lib.Benchmarks.ParallelBins/Binacle.Lib.Benchmarks.ParallelBins.csproj" />
+    <Project Path="lib/bench/Binacle.Lib.Benchmarks.ParallelOverhead/Binacle.Lib.Benchmarks.ParallelOverhead.csproj" />
+    <Project Path="lib/bench/Binacle.Lib.Benchmarks.ResultSelection/Binacle.Lib.Benchmarks.ResultSelection.csproj" />
+    <Project Path="lib/bench/Binacle.Lib.Benchmarks.Scaling/Binacle.Lib.Benchmarks.Scaling.csproj" />
+  </Folder>
+  <Folder Name="/lib/test/">
+    <Project Path="lib/test/Binacle.Lib.UnitTests/Binacle.Lib.UnitTests.csproj" />
+    <Project Path="lib/test/Binacle.Lib.Testing/Binacle.Lib.Testing.csproj" />
+  </Folder>
+  <Folder Name="/api/src/">
+    <Project Path="api/src/Binacle.Net/Binacle.Net.csproj" />
+    <Project Path="api/src/Binacle.Net.Kernel/Binacle.Net.Kernel.csproj" />
+    <Project Path="api/src/Binacle.Net.DiagnosticsModule/Binacle.Net.DiagnosticsModule.csproj" />
+    <Project Path="api/src/Binacle.Net.ServiceModule/Binacle.Net.ServiceModule.csproj" />
+    <Project Path="api/src/Binacle.Net.ServiceModule.Domain/Binacle.Net.ServiceModule.Domain.csproj" />
+    <Project Path="api/src/Binacle.Net.ServiceModule.Infrastructure/Binacle.Net.ServiceModule.Infrastructure.csproj" />
+    <Project Path="api/src/Binacle.Net.UIModule/Binacle.Net.UIModule.csproj" />
+  </Folder>
+  <Folder Name="/api/test/">
+    <Project Path="api/test/Binacle.Net.DiagnosticsModule.UnitTests/Binacle.Net.DiagnosticsModule.UnitTests.csproj" />
+    <Project Path="api/test/Binacle.Net.UnitTests/Binacle.Net.UnitTests.csproj" />
+    <Project Path="api/test/Binacle.Net.Kernel.UnitTests/Binacle.Net.Kernel.UnitTests.csproj" />
+    <Project Path="api/test/Binacle.Net.UIModule.UnitTests/Binacle.Net.UIModule.UnitTests.csproj" />
+    <Project Path="api/test/Binacle.Net.ServiceModule.UnitTests/Binacle.Net.ServiceModule.UnitTests.csproj" />
+    <Project Path="api/test/Binacle.Net.IntegrationTests/Binacle.Net.IntegrationTests.csproj" />
+    <Project Path="api/test/Binacle.Net.UIModule.IntegrationTests/Binacle.Net.UIModule.IntegrationTests.csproj" />
+    <Project Path="api/test/Binacle.Net.ServiceModule.IntegrationTests/Binacle.Net.ServiceModule.IntegrationTests.csproj" />
+    <Project Path="api/test/Binacle.Net.DiagnosticsModule.IntegrationTests/Binacle.Net.DiagnosticsModule.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/vipaq/data/">
+    <Project Path="vipaq/data/Binacle.ViPaq.Data/Binacle.ViPaq.Data.csproj" />
+  </Folder>
+  <Folder Name="/vipaq/src/">
+    <Project Path="vipaq/src/Binacle.ViPaq/Binacle.ViPaq.csproj" />
+  </Folder>
+  <Folder Name="/vipaq/bench/">
+    <Project Path="vipaq/bench/Binacle.ViPaq.Benchmarks/Binacle.ViPaq.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/vipaq/measure/">
+    <Project Path="vipaq/measure/Binacle.ViPaq.EncodedSize/Binacle.ViPaq.EncodedSize.csproj" />
+  </Folder>
+  <Folder Name="/vipaq/test/">
+    <Project Path="vipaq/test/Binacle.ViPaq.UnitTests/Binacle.ViPaq.UnitTests.csproj" />
+    <Project Path="vipaq/test/Binacle.ViPaq.Testing/Binacle.ViPaq.Testing.csproj" />
+  </Folder>
+  <Folder Name="/vipaq/tools/">
+    <Project Path="vipaq/tools/Binacle.ViPaq.VectorGenerators/Binacle.ViPaq.VectorGenerators.csproj" />
+    <Project Path="vipaq/tools/Binacle.ViPaq.PackedDataGenerator/Binacle.ViPaq.PackedDataGenerator.csproj" />
+  </Folder>
+  <Folder Name="/shared/data/">
+    <Project Path="shared/data/Binacle.Data/Binacle.Data.csproj" />
+  </Folder>
+  <Folder Name="/shared/src/">
+    <Project Path="shared/src/Binacle.CompactNotation/Binacle.CompactNotation.csproj" />
+    <Project Path="shared/src/Binacle.FluxResults/Binacle.FluxResults.csproj" />
+    <Project Path="shared/src/Binacle.Geometry/Binacle.Geometry.csproj" />
+    <Project Path="shared/src/Binacle.Packing/Binacle.Packing.csproj" />
+  </Folder>
+  <Folder Name="/shared/test/">
+    <Project Path="shared/test/Binacle.CompactNotation.UnitTests/Binacle.CompactNotation.UnitTests.csproj" />
+    <Project Path="shared/test/Binacle.FluxResults.UnitTests/Binacle.FluxResults.UnitTests.csproj" />
+    <Project Path="shared/test/Binacle.Reporting/Binacle.Reporting.csproj" />
+    <Project Path="shared/test/Binacle.Benchmarking/Binacle.Benchmarking.csproj" />
+  </Folder>
+  <Folder Name="/shared/tools/">
+    <Project Path="shared/tools/Binacle.OrLibrary.Converter/Binacle.OrLibrary.Converter.csproj" />
+  </Folder>
+  <Folder Name="/_root/">
+    <File Path=".dockerignore" />
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path=".netconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="Dockerfile" />
+    <File Path="global.json" />
+    <File Path="gulpfile.js" />
+    <File Path="package.json" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="assets/assets.proj" Type="Shared">
+    <Platform Project="AnyCPU" />
+  </Project>
+  <Project Path="tooling/tooling.proj" Type="Shared">
+    <Platform Project="AnyCPU" />
+  </Project>
+  <Project Path="ruby/ruby.rbproj" />
+  <Folder Name="/sites/">
+    <Project Path="sites/docs/docs.proj" Type="Shared">
+      <Platform Project="AnyCPU" />
+    </Project>
+    <Project Path="sites/demo/demo.proj" Type="Shared">
+      <Platform Project="AnyCPU" />
+    </Project>
+    <Project Path="sites/www/www.proj" Type="Shared">
+      <Platform Project="AnyCPU" />
+    </Project>
+    <Project Path="sites/admin/admin.proj" Type="Shared">
+      <Platform Project="AnyCPU" />
+    </Project>
+  </Folder>
+</Solution>

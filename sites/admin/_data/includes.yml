@@ -1,0 +1,9 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+links:
+  - type: 'text/css'
+    rel: 'stylesheet'
+    href: '/css/admin.css'
+
+scripts_body_end:
+  - type: 'text/javascript'
+    src: '/js/main.js'

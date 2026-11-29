@@ -1,0 +1,15 @@
+wordmark: "Binacle.Net"
+
+nav:
+  - title: 'Cartonization'
+    url: '/cartonization/'
+  - title: 'Parcel lockers'
+    url: '/parcel-lockers/'
+  - title: 'How it works'
+    url: '/how-it-works/'
+  - title: 'Docs'
+    url: 'https://docs.binacle.net'
+    external: true
+  - title: 'Demo'
+    url: 'https://demo.binacle.net'
+    external: true

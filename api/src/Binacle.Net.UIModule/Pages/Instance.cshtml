@@ -1,0 +1,105 @@
+@page "/instance"
+@model InstanceModel
+@{
+	ViewData["Title"] = Model.Applet.Title;
+}
+
+<h1>@Model.Applet.Title</h1>
+
+<p>@Model.Applet.Description</p>
+
+<div class="grid">
+	<article class="s12 m6">
+		<h5>Build</h5>
+		<table class="border">
+			<tbody>
+			<tr>
+				<th scope="row">Version</th>
+				<td class="right-align"><code>@Model.Version</code></td>
+			</tr>
+			<tr>
+				<th scope="row">Environment</th>
+				<td class="right-align"><code>@Model.Environment</code></td>
+			</tr>
+			<tr>
+				<th scope="row">Runtime</th>
+				<td class="right-align"><code>@Model.Runtime</code></td>
+			</tr>
+			</tbody>
+		</table>
+	</article>
+
+	<article class="s12 m6">
+		<h5>Switches</h5>
+		<table class="border">
+			<tbody>
+			@foreach (var featureSwitch in Model.Switches)
+			{
+				var isOn = Model.IsOn(featureSwitch);
+				var path = Model.PathFor(featureSwitch);
+				<tr>
+					<th scope="row">@featureSwitch.Name</th>
+					<td>
+						@if (isOn)
+						{
+							<span class="bold green-text">on</span>
+						}
+						else
+						{
+							<span class="italic">off</span>
+						}
+					</td>
+					<td class="right-align">
+						@if (isOn && path is not null)
+						{
+							<a href="@path">@path</a>
+						}
+						else if (!isOn)
+						{
+							<code>@featureSwitch.Setting</code>
+						}
+					</td>
+				</tr>
+			}
+			</tbody>
+		</table>
+	</article>
+
+	<article class="s12" id="presets">
+		<h5>Presets <span class="small-text">@(Model.Presets.Count == 1 ? "1 loaded" : $"{Model.Presets.Count} loaded")</span></h5>
+		@if (Model.Presets.Count == 0)
+		{
+			<p>None. Add them to Presets.json and restart, or pack against your own boxes in the packing demo.</p>
+		}
+		else
+		{
+			<table class="border">
+				<thead>
+				<tr>
+					<th scope="col">Preset</th>
+					<th scope="col">Boxes</th>
+					<th scope="col" class="right-align">Sizes</th>
+				</tr>
+				</thead>
+				<tbody>
+				@foreach (var preset in Model.Presets)
+				{
+					var boxLabel = preset.Bins.Count == 1 ? "1 box" : $"{preset.Bins.Count} boxes";
+					var sizes = string.Join(", ", preset.Bins.Select(bin => $"{bin.Id} {bin.Length}x{bin.Width}x{bin.Height}"));
+					<tr>
+						<th scope="row"><code>@preset.Name</code></th>
+						<td>@boxLabel</td>
+						<td class="right-align small-text">@sizes</td>
+					</tr>
+				}
+				</tbody>
+			</table>
+		}
+	</article>
+</div>
+
+@* The only ask in the module, and it is on the one page read by someone who already runs this. The URL is
+   baked into every image, so it has to keep resolving. *@
+<p class="small-text">
+	Running this? <a class="underline" href="@($"{Metadata.GitHub}/discussions")" target="_blank">Say hello</a>
+</p>

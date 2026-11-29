@@ -1,0 +1,263 @@
+---
+title: Packing Demo
+permalink: /packing/
+applet: true
+order: 1
+structured_data:
+  type: WebApplication
+  name: Packing Demo
+icon: deployed_code
+summary: Put in your own bins and items, pick an algorithm, and watch Binacle.Net pack them.
+description: Put in your own box sizes and a list of items, pick an algorithm, and watch Binacle.Net pack them in 3D. Free and open source, no signup.
+demo: true
+scripts:
+  - type: "text/javascript"
+    src: "/js/packing_demo.js"
+excerpt: |
+  Put in your own bins and items, pick an algorithm, and watch Binacle.Net pack them in 3D.
+  Each algorithm searches differently, so the same items can land in different places.
+---
+
+<p>
+  Put in your own bins and items, pick an algorithm, and watch Binacle.Net pack them in 3D.
+  Each algorithm searches differently, so the same items can land in different places.
+</p>
+
+<div x-data="packing_demo_app({ baseUrl: '{{ site.api_url }}' })">
+
+  <form method="post" class="grid" @submit.prevent.stop="onSubmit">
+    <article class="s12 primary-container">
+      <fieldset x-field-prefix="bin">
+        <legend>Bins</legend>
+        <template x-for="(bin, index) in model.bins" :key="index">
+          <div :class="index >= 1 ? 'row-container' : ''">
+            <div class="row">
+              <div class="max">
+                <div class="field label small padless" :class="bin.isFieldValid('Length') ? '' : 'invalid'">
+                  <input type="number"
+                         class="small padless"
+                         x-model.number="bin.length"
+                         :id="$fieldId('length', index)"
+                         :name="$fieldName('length', index)"/>
+                  <label :for="$fieldId('length', index)">Length</label>
+                </div>
+              </div>
+              <div class="max">
+                <div class="field label small padless" :class="bin.isFieldValid('Width') ? '' : 'invalid'">
+                  <input type="number"
+                         class="small padless"
+                         x-model.number="bin.width"
+                         :id="$fieldId('width', index)"
+                         :name="$fieldName('width', index)"/>
+                  <label :for="$fieldId('width', index)">Width</label>
+                </div>
+              </div>
+              <div class="max">
+                <div class="field label small padless" :class="bin.isFieldValid('Height') ? '' : 'invalid'">
+                  <input type="number"
+                         class="small padless"
+                         x-model.number="bin.height"
+                         :id="$fieldId('height', index)"
+                         :name="$fieldName('height', index)"/>
+                  <label :for="$fieldId('height', index)">Height</label>
+                </div>
+              </div>
+              <button type="button" class="transparent circle" x-on:click="removeBin(index)">
+                <i>delete</i>
+              </button>
+            </div>
+            <div class="">
+              <template x-for="(error, errIndex) in bin.allErrorMessages" :key="errIndex">
+                <div class="error-text" x-text="error"></div>
+              </template>
+            </div>
+          </div>
+        </template>
+      </fieldset>
+      <nav>
+        <button class="border" type="button" x-bind="addBin">
+          <i>add</i>
+          <span>Add bin</span>
+        </button>
+        <div class="max"></div>
+        <button class="transparent destructive" type="button" x-bind="clearAllBins">
+          <span>Clear all</span>
+        </button>
+      </nav>
+    </article>
+
+    <article class="s12 secondary-container">
+      <fieldset x-field-prefix="item">
+        <legend>Items</legend>
+        <template x-for="(item, index) in model.items" :key="index">
+          <div :class="index >= 1 ? 'row-container' : ''" x-id="['item', '_', index, '_']">
+            <div class="row">
+              <div class="max">
+                <div class="field label small padless" :class="item.isFieldValid('Length') ? '' : 'invalid'">
+                  <input type="number"
+                         class="small padless"
+                         x-model.number="item.length"
+                         :id="$fieldId('length', index)"
+                         :name="$fieldName('length', index)"/>
+                  <label :for="$fieldId('length', index)">Length</label>
+                </div>
+              </div>
+              <div class="max">
+                <div class="field label small padless" :class="item.isFieldValid('Width') ? '' : 'invalid'">
+                  <input type="number"
+                         class="small padless"
+                         x-model.number="item.width"
+                         :id="$fieldId('width', index)"
+                         :name="$fieldName('width', index)"/>
+                  <label :for="$fieldId('width', index)">Width</label>
+                </div>
+              </div>
+              <div class="max">
+                <div class="field label small padless" :class="item.isFieldValid('Height') ? '' : 'invalid'">
+                  <input type="number"
+                         class="small padless"
+                         x-model.number="item.height"
+                         :id="$fieldId('height', index)"
+                         :name="$fieldName('height', index)"/>
+                  <label :for="$fieldId('height', index)">Height</label>
+                </div>
+              </div>
+              <div class="max">
+                <div class="field label small padless" :class="item.isFieldValid('Quantity') ? '' : 'invalid'">
+                  <input type="number"
+                         class="small padless"
+                         x-model.number="item.quantity"
+                         :id="$fieldId('quantity', index)"
+                         :name="$fieldName('quantity', index)"/>
+                  <label :for="$fieldId('quantity', index)">Quantity</label>
+                </div>
+              </div>
+              <button type="button" class="transparent circle" x-on:click="removeItem(index)">
+                <i>delete</i>
+              </button>
+            </div>
+            <div class="">
+              <template x-for="(error, errIndex) in item.allErrorMessages" :key="errIndex">
+                <div class="error-text" x-text="error"></div>
+              </template>
+            </div>
+          </div>
+        </template>
+
+      </fieldset>
+      <nav>
+        <button class="border" type="button" x-bind="addItem">
+          <i>add</i>
+          <span>Add item</span>
+        </button>
+        <div class="max"></div>
+        <button class="transparent destructive" type="button" x-bind="clearAllItems">
+          <span>Clear all</span>
+        </button>
+      </nav>
+    </article>
+
+    <fieldset class="s12">
+      <div class="grid">
+        <div class="s12 m6">
+          <div class="field">
+            <select x-model="model.algorithm" name="algorithm" id="algorithm">
+              <template x-for="(item, index) in algorithms" :key="index">
+                <option :value="item.value" x-text="item.text"></option>
+              </template>
+            </select>
+            <i>arrow_drop_down</i>
+          </div>
+        </div>
+        <div class="s5 m2 row">
+          <button class="transparent max" type="button" x-bind="randomize">
+            <span>Randomize</span>
+          </button>
+        </div>
+        <div class="s7 m4 row">
+          <button class="max" type="submit"
+                  :disabled="submitting"
+                  :aria-busy="submitting ? 'true' : null">
+            <span x-text="submitButtonText()">Get results</span>
+          </button>
+        </div>
+        <div class="s12" aria-live="polite">
+          <div x-text="submitStatus"></div>
+          <template x-for="(error, index) in formErrors" :key="index">
+            <div class="error-text" x-text="error"></div>
+          </template>
+        </div>
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="grid">
+    <div class="s12">
+      {% include components/packing-visualizer.html %}
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="s12">
+      <article class="surface-variant">
+        <fieldset>
+          <legend>Results</legend>
+          <template x-if="results.length <= 0">
+            <span>No Results</span>
+          </template>
+          <template x-for="(result, index) in results" :key="index">
+            <a href="#"
+               class="row wave padding"
+               :class="isSelected(result) ? 'surface-container border' : ''"
+               :aria-current="isSelected(result) ? 'true' : null"
+               @click.prevent.stop="selectResult(result)">
+              <i class="large"
+                 :class="colorClass(result) + '-text'">package_2</i>
+              <div class="grid no-space max">
+								<span class="s4" x-text="resultTitle(result)">
+								</span>
+                <span class="s8 right-align" x-text="resultBinPercentageText(result)">
+								</span>
+                <progress value="0" :value="result.packedBinVolumePercentage" max="100"
+                          class="s12 surface-container-lowest"
+                          :class="colorClass(result) + '-text'">
+                </progress>
+
+                <div class="s4" x-text="resultStatusText(result)">
+                </div>
+                <template x-if="showsAlgorithmUsed()">
+                  <div class="s4" x-text="resultAlgorithmText(result)">
+                  </div>
+                </template>
+                <template x-if="!resultIsFullyPacked(result)">
+                  <div :class="showsAlgorithmUsed() ? 's4 right-align' : 's8 right-align'"
+                       x-text="resultItemPercentageText(result)">
+                  </div>
+                </template>
+              </div>
+              <template x-if="hasUnpackedItems(result)">
+                <div style="position:relative;z-index:10">
+                  <button type="button"
+                          class="transparent circle"
+                          :aria-label="unpackedItemsTitle(result)"
+                          @click.prevent.stop="$el.focus()">
+                    <i>info</i>
+                  </button>
+                  <div class="tooltip max large-space">
+                    <p x-text="unpackedItemsTitle(result)"></p>
+                    <template x-for="(unpackedItem, unpackedIndex) in unpackedItemsOf(result)" :key="unpackedIndex">
+                      <p x-text="unpackedItemText(unpackedItem)"></p>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </a>
+          </template>
+        </fieldset>
+      </article>
+    </div>
+  </div>
+
+</div>
+
+{% include components/errors-dialog.html %}

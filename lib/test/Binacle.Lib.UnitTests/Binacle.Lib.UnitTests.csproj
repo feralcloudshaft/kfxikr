@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+	</PropertyGroup>
+
+
+	<ItemGroup>
+		<PackageReference Include="Bogus" />
+		<PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+		<PackageReference Include="Shouldly" />
+		<PackageReference Include="xunit.v3.mtp-v2" />
+	</ItemGroup>
+
+
+	<ItemGroup>
+		<Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Include="Xunit" />
+		<Using Include="Shouldly" />
+		<Using Include="Binacle.Geometry" />
+		<Using Include="Binacle.Packing" />
+		<Using Include="Binacle.Lib.Testing" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\Binacle.Lib\Binacle.Lib.csproj" />
+		<ProjectReference Include="..\Binacle.Lib.Testing\Binacle.Lib.Testing.csproj" />
+        <ProjectReference Include="..\..\..\shared\data\Binacle.Data\Binacle.Data.csproj" />
+    <ProjectReference Include="..\..\data\Binacle.Lib.Data\Binacle.Lib.Data.csproj" />
+    </ItemGroup>
+
+</Project>

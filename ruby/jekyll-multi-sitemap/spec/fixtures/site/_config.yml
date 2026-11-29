@@ -1,0 +1,9 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+title: Example
+url: https://example.com
+
+collections:
+  common_pages:
+    output: true
+  versions:
+    output: true

@@ -1,0 +1,9 @@
+{
+	"HealthChecks": {
+		"Enabled": false,
+		"Path": "/_health",
+		"RestrictedIPs": [],
+		"RestrictedChecks": [],
+		"AccessKey": null
+	}
+}

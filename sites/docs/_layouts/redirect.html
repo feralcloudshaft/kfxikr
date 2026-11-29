@@ -1,0 +1,42 @@
+<!-- 📡 Signals → https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="{{ page.hreflang }}" data-default-theme="{{ site.default_theme }}" data-theme-storage="{{ site.theme_storage | default: 'cookie' }}"{% if site.cookie_domain %} data-theme-domain="{{ site.cookie_domain }}"{% endif %}>
+
+<head>
+
+    {% assign redirect_to = page.redirect_to | absolute_url %}
+
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <base href="."/>
+    {% link_tags site.data.includes.icons %}
+
+    {% page_meta %}
+
+    <script>location = "{{ redirect_to }}"</script>
+    <meta http-equiv="refresh" content="0; url={{ redirect_to }}">
+    {% link_tags site.data.includes.links %}
+    <script src="{{ '/js/theme-init.js' | relative_url }}"></script>
+</head>
+<body>
+
+{% include header.html %}
+<main class="responsive padding">
+    <div class="padding medium middle-align center-align">
+        <div>
+            <h1>{{ page.title }}</h1>
+
+        </div>
+    </div>
+    <div class="padding medium middle-align center-align">
+        <div>
+            <a href="{{ redirect_to }}">Click here if you are not redirected.</a>
+        </div>
+    </div>
+
+</main>
+{% include footer.html %}
+
+{% script_tags site.data.includes.scripts_body_end %}
+</body>
+</html>

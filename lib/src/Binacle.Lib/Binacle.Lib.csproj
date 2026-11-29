@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="$(ProjectName).UnitTests" />
+		<InternalsVisibleTo Include="$(ProjectName).Benchmarks.ParallelAlgorithms" />
+		<InternalsVisibleTo Include="$(ProjectName).Benchmarks.ParallelBins" />
+		<InternalsVisibleTo Include="$(ProjectName).Testing" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\..\..\shared\src\Binacle.Packing\Binacle.Packing.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Using Include="Binacle.Geometry" />
+	  <Using Include="Binacle.Packing" />
+	  <Using Include="Binacle.Lib.Models" />
+	</ItemGroup>
+
+</Project>

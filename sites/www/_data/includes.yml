@@ -1,0 +1,26 @@
+icons:
+  - rel: 'icon'
+    href: '/favicon.ico'
+  - rel: 'icon'
+    type: 'image/png'
+    sizes: '32x32'
+    href: '/favicon-32x32.png'
+  - rel: 'icon'
+    type: 'image/png'
+    sizes: '16x16'
+    href: '/favicon-16x16.png'
+  - rel: 'apple-touch-icon'
+    sizes: '180x180'
+    href: '/apple-touch-icon.png'
+  - rel: 'manifest'
+    href: '/site.webmanifest'
+
+links:
+  - rel: 'stylesheet'
+    type: 'text/css'
+    href: '/css/main.css'
+
+scripts_body_end:
+  - type: 'text/javascript'
+    src: '/js/main.js'
+    defer: true
